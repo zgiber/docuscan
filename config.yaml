@@ -1,0 +1,27 @@
+scanner:
+  device: "canon_dr"
+  source: "ADF Duplex"
+  resolution: 300
+
+ocr:
+  command: "ocrmypdf"
+  args: ["--skip-text", "--deskew", "--clean"]
+
+mistral:
+  api_key: "${MISTRAL_API_KEY}"
+  model: "mistral-small-latest"
+  endpoint: "https://api.mistral.ai/v1/chat/completions"
+
+paperless:
+  url: "http://192.168.4.126:8000"
+  api_token: "${PAPERLESS_TOKEN}"
+
+storage:
+  raw_scans_dir: "~/scans/raw"
+  dropbox:
+    remote: "Dropbox:scans/raw"
+    inbox: "Dropbox:inbox"
+
+naming:
+  format: "YYYY-MM-DD_description"
+  description_max_length: 40
